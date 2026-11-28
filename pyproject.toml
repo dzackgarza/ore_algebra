@@ -11,3 +11,4 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ore_algebra"
+version = "0.5"
