@@ -8,3 +8,6 @@ requires = [
   'passagemath-modules',
 ]
 build-backend = "setuptools.build_meta"
+
+[project]
+name = "ore_algebra"
