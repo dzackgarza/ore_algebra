@@ -1,0 +1,2981 @@
+{
+  "_stage": "computed",
+  "projectId": "dzackgarza-ore-algebra",
+  "project": {
+    "id": "dzackgarza-ore-algebra",
+    "title": "Ore algebra implementation architecture",
+    "metadata": {
+      "description": "Current source-derived architecture. Responsibilities, evidence, entrypoints, state, and source coverage are documented in ../../ARCHITECTURE.md."
+    }
+  },
+  "specification": {
+    "tags": {
+      "build": {
+        "color": "tomato"
+      },
+      "external": {
+        "color": "grass"
+      },
+      "owned": {
+        "color": "blue"
+      },
+      "test": {
+        "color": "ruby"
+      },
+      "upstream": {
+        "color": "orange"
+      }
+    },
+    "elements": {
+      "repository": {
+        "style": {}
+      },
+      "library": {
+        "style": {}
+      },
+      "subsystem": {
+        "style": {}
+      }
+    },
+    "relationships": {},
+    "deployments": {},
+    "metadataKeys": [
+      "evidence",
+      "sourcePaths",
+      "sourceRevision"
+    ],
+    "customColors": {}
+  },
+  "elements": {
+    "project": {
+      "metadata": {
+        "sourceRevision": "a35bc709c76e57fe9ea56f0b6d517908a4bf9fc0"
+      },
+      "style": {},
+      "tags": [
+        "owned"
+      ],
+      "description": {
+        "txt": "Sage symbolic operator library and analytic continuation/numerical algorithms."
+      },
+      "title": "ore_algebra",
+      "kind": "repository",
+      "id": "project"
+    },
+    "sage": {
+      "style": {},
+      "tags": [
+        "external"
+      ],
+      "description": {
+        "txt": "Parent/element/coercion system, rings, matrices, symbolic objects, FLINT and Arb."
+      },
+      "title": "Installed Sage and native arithmetic",
+      "kind": "library",
+      "id": "sage"
+    },
+    "project.symbolic": {
+      "style": {},
+      "tags": [
+        "upstream"
+      ],
+      "description": {
+        "txt": "Construct and manipulate Ore parents, operators, ideals, sequences and functions."
+      },
+      "title": "Symbolic operators and D-finite objects",
+      "kind": "library",
+      "id": "project.symbolic"
+    },
+    "project.analytic": {
+      "style": {},
+      "tags": [
+        "upstream"
+      ],
+      "description": {
+        "txt": "Path-based evaluation, local solutions, bounds and higher analytic algorithms."
+      },
+      "title": "Analytic computation",
+      "kind": "library",
+      "id": "project.analytic"
+    },
+    "project.examples": {
+      "metadata": {
+        "sourcePaths": [
+          "src/ore_algebra/examples/",
+          "src/ore_algebra/analytic/examples/",
+          "_doctest_environment.py"
+        ]
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/ore_algebra/blob/a35bc709c76e57fe9ea56f0b6d517908a4bf9fc0/_doctest_environment.py"
+        }
+      ],
+      "tags": [
+        "owned",
+        "test"
+      ],
+      "description": {
+        "txt": "Example problems and doctest environment; implementation docstrings contain additional tests."
+      },
+      "title": "Executable examples and doctests",
+      "kind": "subsystem",
+      "id": "project.examples"
+    },
+    "project.tooling": {
+      "metadata": {
+        "sourcePaths": [
+          "setup.py",
+          "pyproject.toml",
+          "Makefile",
+          "tox.ini",
+          "doc/",
+          "papers/",
+          ".github/"
+        ]
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/ore_algebra/blob/a35bc709c76e57fe9ea56f0b6d517908a4bf9fc0/setup.py"
+        }
+      ],
+      "tags": [
+        "owned",
+        "build"
+      ],
+      "description": {
+        "txt": "Sage-aware Cython setup, Passagemath dependencies, doctest recipes and distribution workflow."
+      },
+      "title": "Build, distribution and documentation",
+      "kind": "subsystem",
+      "id": "project.tooling"
+    },
+    "project.symbolic.api": {
+      "metadata": {
+        "sourcePaths": "src/ore_algebra/__init__.py"
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/ore_algebra/blob/a35bc709c76e57fe9ea56f0b6d517908a4bf9fc0/src/ore_algebra/__init__.py"
+        }
+      ],
+      "tags": [
+        "upstream"
+      ],
+      "description": {
+        "txt": "Export parent, guessing and D-finite APIs."
+      },
+      "title": "Public constructors",
+      "kind": "subsystem",
+      "id": "project.symbolic.api"
+    },
+    "project.symbolic.algebra": {
+      "metadata": {
+        "sourcePaths": "src/ore_algebra/ore_algebra.py"
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/ore_algebra/blob/a35bc709c76e57fe9ea56f0b6d517908a4bf9fc0/src/ore_algebra/ore_algebra.py"
+        }
+      ],
+      "tags": [
+        "upstream"
+      ],
+      "description": {
+        "txt": "Sigma/delta actions, element-class selection, coercion and solver/product-rule tables."
+      },
+      "title": "Parent and action dispatch",
+      "kind": "subsystem",
+      "id": "project.symbolic.algebra"
+    },
+    "project.symbolic.operators": {
+      "metadata": {
+        "sourcePaths": [
+          "src/ore_algebra/ore_operator.py",
+          "src/ore_algebra/ore_operator_1_1.py"
+        ]
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/ore_algebra/blob/a35bc709c76e57fe9ea56f0b6d517908a4bf9fc0/src/ore_algebra/ore_operator.py"
+        }
+      ],
+      "tags": [
+        "upstream"
+      ],
+      "description": {
+        "txt": "Arithmetic, division, GCRD/LCLM, closure operations and shared local solution methods."
+      },
+      "title": "Generic operator algorithms",
+      "kind": "subsystem",
+      "id": "project.symbolic.operators"
+    },
+    "project.symbolic.differential": {
+      "metadata": {
+        "sourcePaths": "src/ore_algebra/differential_operator_1_1.py"
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/ore_algebra/blob/a35bc709c76e57fe9ea56f0b6d517908a4bf9fc0/src/ore_algebra/differential_operator_1_1.py"
+        }
+      ],
+      "tags": [
+        "upstream"
+      ],
+      "description": {
+        "txt": "Differential specialization, series, numerical and factorization entrypoints."
+      },
+      "title": "Differential and Euler operators",
+      "kind": "subsystem",
+      "id": "project.symbolic.differential"
+    },
+    "project.symbolic.recurrence": {
+      "metadata": {
+        "sourcePaths": "src/ore_algebra/recurrence_operator_1_1.py"
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/ore_algebra/blob/a35bc709c76e57fe9ea56f0b6d517908a4bf9fc0/src/ore_algebra/recurrence_operator_1_1.py"
+        }
+      ],
+      "tags": [
+        "upstream"
+      ],
+      "description": {
+        "txt": "Recurrence conversion, sequence matrices, interlacing and discrete series."
+      },
+      "title": "Shift and difference operators",
+      "kind": "subsystem",
+      "id": "project.symbolic.recurrence"
+    },
+    "project.symbolic.qoperators": {
+      "metadata": {
+        "sourcePaths": "src/ore_algebra/q_operator_1_1.py"
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/ore_algebra/blob/a35bc709c76e57fe9ea56f0b6d517908a4bf9fc0/src/ore_algebra/q_operator_1_1.py"
+        }
+      ],
+      "tags": [
+        "upstream"
+      ],
+      "description": {
+        "txt": "q-shift/Jackson derivative conversion, closure and series operations."
+      },
+      "title": "q-operator specializations",
+      "kind": "subsystem",
+      "id": "project.symbolic.qoperators"
+    },
+    "project.symbolic.ideals": {
+      "metadata": {
+        "sourcePaths": [
+          "src/ore_algebra/ore_operator_mult.py",
+          "src/ore_algebra/ideal.py"
+        ]
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/ore_algebra/blob/a35bc709c76e57fe9ea56f0b6d517908a4bf9fc0/src/ore_algebra/ideal.py"
+        }
+      ],
+      "tags": [
+        "upstream"
+      ],
+      "description": {
+        "txt": "Multivariate reduction, Groebner/FGLM, elimination, telescoping and uncoupling."
+      },
+      "title": "Multivariate ideals and systems",
+      "kind": "subsystem",
+      "id": "project.symbolic.ideals"
+    },
+    "project.symbolic.dfinite": {
+      "metadata": {
+        "sourcePaths": [
+          "src/ore_algebra/dfinite_function.py",
+          "src/ore_algebra/dfinite_symbolic.py"
+        ]
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/ore_algebra/blob/a35bc709c76e57fe9ea56f0b6d517908a4bf9fc0/src/ore_algebra/dfinite_function.py"
+        }
+      ],
+      "tags": [
+        "upstream"
+      ],
+      "description": {
+        "txt": "Annihilator/initial-value representations, symbolic conversion and sequence/function arithmetic."
+      },
+      "title": "D-finite rings and values",
+      "kind": "subsystem",
+      "id": "project.symbolic.dfinite"
+    },
+    "project.symbolic.guessing": {
+      "metadata": {
+        "sourcePaths": "src/ore_algebra/guessing.py"
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/ore_algebra/blob/a35bc709c76e57fe9ea56f0b6d517908a4bf9fc0/src/ore_algebra/guessing.py"
+        }
+      ],
+      "tags": [
+        "upstream"
+      ],
+      "description": {
+        "txt": "Recover candidate operators from term samples through direct/modular/GCRD routes."
+      },
+      "title": "Operator guessing",
+      "kind": "subsystem",
+      "id": "project.symbolic.guessing"
+    },
+    "project.symbolic.solvers": {
+      "metadata": {
+        "sourcePaths": "src/ore_algebra/nullspace.py"
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/ore_algebra/blob/a35bc709c76e57fe9ea56f0b6d517908a4bf9fc0/src/ore_algebra/nullspace.py"
+        }
+      ],
+      "tags": [
+        "upstream"
+      ],
+      "description": {
+        "txt": "Native, elimination, modular, interpolation and black-box linear-system strategies."
+      },
+      "title": "Nullspace solver strategies",
+      "kind": "subsystem",
+      "id": "project.symbolic.solvers"
+    },
+    "project.symbolic.series": {
+      "metadata": {
+        "sourcePaths": "src/ore_algebra/generalized_series.py"
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/ore_algebra/blob/a35bc709c76e57fe9ea56f0b6d517908a4bf9fc0/src/ore_algebra/generalized_series.py"
+        }
+      ],
+      "tags": [
+        "upstream"
+      ],
+      "description": {
+        "txt": "Continuous/discrete series parts, tails, shifts, derivatives and ramification."
+      },
+      "title": "Generalized series objects",
+      "kind": "subsystem",
+      "id": "project.symbolic.series"
+    },
+    "project.symbolic.support": {
+      "metadata": {
+        "sourcePaths": [
+          "src/ore_algebra/tools.py",
+          "src/ore_algebra/shift.spyx"
+        ]
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/ore_algebra/blob/a35bc709c76e57fe9ea56f0b6d517908a4bf9fc0/src/ore_algebra/tools.py"
+        }
+      ],
+      "tags": [
+        "upstream"
+      ],
+      "description": {
+        "txt": "Denominator, root-distance, recurrence/series and Taylor-shift helpers."
+      },
+      "title": "Symbolic support and shift kernels",
+      "kind": "subsystem",
+      "id": "project.symbolic.support"
+    },
+    "project.analytic.facade": {
+      "metadata": {
+        "sourcePaths": [
+          "src/ore_algebra/analytic/__init__.py",
+          "src/ore_algebra/analytic/differential_operator.py",
+          "src/ore_algebra/analytic/function.py",
+          "src/ore_algebra/analytic/ui.py"
+        ]
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/ore_algebra/blob/a35bc709c76e57fe9ea56f0b6d517908a4bf9fc0/src/ore_algebra/analytic/function.py"
+        }
+      ],
+      "tags": [
+        "upstream"
+      ],
+      "description": {
+        "txt": "Wrap operators and expose numerical callables and evaluation UI."
+      },
+      "title": "Analytic operator and function facade",
+      "kind": "subsystem",
+      "id": "project.analytic.facade"
+    },
+    "project.analytic.continuation": {
+      "metadata": {
+        "sourcePaths": "src/ore_algebra/analytic/analytic_continuation.py"
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/ore_algebra/blob/a35bc709c76e57fe9ea56f0b6d517908a4bf9fc0/src/ore_algebra/analytic/analytic_continuation.py"
+        }
+      ],
+      "tags": [
+        "upstream"
+      ],
+      "description": {
+        "txt": "Normalize data, select algorithms, subdivide steps and compose transition matrices."
+      },
+      "title": "Continuation dispatcher",
+      "kind": "subsystem",
+      "id": "project.analytic.continuation"
+    },
+    "project.analytic.paths": {
+      "metadata": {
+        "sourcePaths": [
+          "src/ore_algebra/analytic/path.py",
+          "src/ore_algebra/analytic/deform.py",
+          "src/ore_algebra/analytic/geometry.py",
+          "src/ore_algebra/analytic/polynomial_root.py"
+        ]
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/ore_algebra/blob/a35bc709c76e57fe9ea56f0b6d517908a4bf9fc0/src/ore_algebra/analytic/path.py"
+        }
+      ],
+      "tags": [
+        "upstream"
+      ],
+      "description": {
+        "txt": "Points/steps, root representations, branch geometry and path deformation."
+      },
+      "title": "Path and singularity geometry",
+      "kind": "subsystem",
+      "id": "project.analytic.paths"
+    },
+    "project.analytic.local": {
+      "metadata": {
+        "sourcePaths": [
+          "src/ore_algebra/analytic/local_solutions.py",
+          "src/ore_algebra/analytic/shiftless.py"
+        ]
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/ore_algebra/blob/a35bc709c76e57fe9ea56f0b6d517908a4bf9fc0/src/ore_algebra/analytic/local_solutions.py"
+        }
+      ],
+      "tags": [
+        "upstream"
+      ],
+      "description": {
+        "txt": "Recurrences, logarithmic initial values, local bases and critical exponents."
+      },
+      "title": "Local solution expansions",
+      "kind": "subsystem",
+      "id": "project.analytic.local"
+    },
+    "project.analytic.summation": {
+      "metadata": {
+        "sourcePaths": [
+          "src/ore_algebra/analytic/naive_sum.py",
+          "src/ore_algebra/analytic/binary_splitting.py",
+          "src/ore_algebra/analytic/dac_sum.py",
+          "src/ore_algebra/analytic/rectangular_splitting.py"
+        ]
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/ore_algebra/blob/a35bc709c76e57fe9ea56f0b6d517908a4bf9fc0/src/ore_algebra/analytic/naive_sum.py"
+        }
+      ],
+      "tags": [
+        "upstream"
+      ],
+      "description": {
+        "txt": "Direct, binary-splitting and divide-and-conquer local evaluation."
+      },
+      "title": "Series summation strategies",
+      "kind": "subsystem",
+      "id": "project.analytic.summation"
+    },
+    "project.analytic.bounds": {
+      "metadata": {
+        "sourcePaths": [
+          "src/ore_algebra/analytic/bounds.py",
+          "src/ore_algebra/analytic/accuracy.py",
+          "src/ore_algebra/analytic/context.py",
+          "src/ore_algebra/analytic/safe_cmp.py",
+          "src/ore_algebra/analytic/utilities.py"
+        ]
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/ore_algebra/blob/a35bc709c76e57fe9ea56f0b6d517908a4bf9fc0/src/ore_algebra/analytic/bounds.py"
+        }
+      ],
+      "tags": [
+        "upstream"
+      ],
+      "description": {
+        "txt": "Majorants, stopping rules, precision policies, safe comparisons and ball/field utilities."
+      },
+      "title": "Bounds, accuracy and context",
+      "kind": "subsystem",
+      "id": "project.analytic.bounds"
+    },
+    "project.analytic.native": {
+      "metadata": {
+        "sourcePaths": [
+          "src/ore_algebra/analytic/*.pyx",
+          "src/ore_algebra/analytic/*.h"
+        ]
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/ore_algebra/blob/a35bc709c76e57fe9ea56f0b6d517908a4bf9fc0/src/ore_algebra/analytic/dac_sum_c.pyx"
+        }
+      ],
+      "tags": [
+        "upstream"
+      ],
+      "description": {
+        "txt": "Arb/FLINT summation matrices, recurrence unrollers and integer-point polynomial evaluation."
+      },
+      "title": "Cython numerical kernels",
+      "kind": "subsystem",
+      "id": "project.analytic.native"
+    },
+    "project.analytic.monodromy": {
+      "metadata": {
+        "sourcePaths": "src/ore_algebra/analytic/monodromy.py"
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/ore_algebra/blob/a35bc709c76e57fe9ea56f0b6d517908a4bf9fc0/src/ore_algebra/analytic/monodromy.py"
+        }
+      ],
+      "tags": [
+        "upstream"
+      ],
+      "description": {
+        "txt": "Formal monodromy and continuation along singularity loops."
+      },
+      "title": "Monodromy matrices",
+      "kind": "subsystem",
+      "id": "project.analytic.monodromy"
+    },
+    "project.analytic.factorization": {
+      "metadata": {
+        "sourcePaths": [
+          "src/ore_algebra/analytic/factorization.py",
+          "src/ore_algebra/analytic/linear_algebra.py",
+          "src/ore_algebra/analytic/complex_optimistic_field.py"
+        ]
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/ore_algebra/blob/a35bc709c76e57fe9ea56f0b6d517908a4bf9fc0/src/ore_algebra/analytic/factorization.py"
+        }
+      ],
+      "tags": [
+        "upstream"
+      ],
+      "description": {
+        "txt": "Monodromy-based factors with invariant subspaces and optimistic ball linear algebra."
+      },
+      "title": "Symbolic-numeric factorization",
+      "kind": "subsystem",
+      "id": "project.analytic.factorization"
+    },
+    "project.analytic.approximation": {
+      "metadata": {
+        "sourcePaths": [
+          "src/ore_algebra/analytic/polynomial_approximation.py",
+          "src/ore_algebra/analytic/singularity_analysis.py"
+        ]
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/ore_algebra/blob/a35bc709c76e57fe9ea56f0b6d517908a4bf9fc0/src/ore_algebra/analytic/singularity_analysis.py"
+        }
+      ],
+      "tags": [
+        "upstream"
+      ],
+      "description": {
+        "txt": "Polynomial economization, singularity analysis and coefficient bounds."
+      },
+      "title": "Approximation and coefficient asymptotics",
+      "kind": "subsystem",
+      "id": "project.analytic.approximation"
+    },
+    "project.analytic.irregular": {
+      "metadata": {
+        "sourcePaths": [
+          "src/ore_algebra/analytic/borel_laplace.py",
+          "src/ore_algebra/analytic/stokes.py"
+        ]
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/ore_algebra/blob/a35bc709c76e57fe9ea56f0b6d517908a4bf9fc0/src/ore_algebra/analytic/borel_laplace.py"
+        }
+      ],
+      "tags": [
+        "upstream"
+      ],
+      "description": {
+        "txt": "Irregular transforms, initial maps, singular directions and Stokes matrices."
+      },
+      "title": "Borel-Laplace and Stokes",
+      "kind": "subsystem",
+      "id": "project.analytic.irregular"
+    }
+  },
+  "relations": {
+    "kg6vln": {
+      "metadata": {
+        "evidence": "ore_algebra/__init__.py"
+      },
+      "source": {
+        "model": "project.symbolic.api"
+      },
+      "target": {
+        "model": "project.symbolic.algebra"
+      },
+      "id": "kg6vln",
+      "title": "Export constructors"
+    },
+    "axlzwz": {
+      "metadata": {
+        "evidence": "ore_algebra/__init__.py"
+      },
+      "source": {
+        "model": "project.symbolic.api"
+      },
+      "target": {
+        "model": "project.symbolic.guessing"
+      },
+      "id": "axlzwz",
+      "title": "Export guess APIs"
+    },
+    "xy5bfi": {
+      "metadata": {
+        "evidence": "ore_algebra/__init__.py"
+      },
+      "source": {
+        "model": "project.symbolic.api"
+      },
+      "target": {
+        "model": "project.symbolic.dfinite"
+      },
+      "id": "xy5bfi",
+      "title": "Export D-finite constructors"
+    },
+    "1myztmf": {
+      "metadata": {
+        "evidence": "ore_algebra.py:OreAlgebra"
+      },
+      "source": {
+        "model": "project.symbolic.algebra"
+      },
+      "target": {
+        "model": "project.symbolic.operators"
+      },
+      "id": "1myztmf",
+      "title": "Select generic element implementation"
+    },
+    "1kuryh2": {
+      "metadata": {
+        "evidence": "ore_algebra.py:OreAlgebra"
+      },
+      "source": {
+        "model": "project.symbolic.algebra"
+      },
+      "target": {
+        "model": "project.symbolic.differential"
+      },
+      "id": "1kuryh2",
+      "title": "Select differential/Euler class"
+    },
+    "un77ai": {
+      "metadata": {
+        "evidence": "ore_algebra.py:OreAlgebra"
+      },
+      "source": {
+        "model": "project.symbolic.algebra"
+      },
+      "target": {
+        "model": "project.symbolic.recurrence"
+      },
+      "id": "un77ai",
+      "title": "Select shift/difference class"
+    },
+    "c1xs97": {
+      "metadata": {
+        "evidence": "ore_algebra.py:OreAlgebra"
+      },
+      "source": {
+        "model": "project.symbolic.algebra"
+      },
+      "target": {
+        "model": "project.symbolic.qoperators"
+      },
+      "id": "c1xs97",
+      "title": "Select q-action class"
+    },
+    "ta8cta": {
+      "metadata": {
+        "evidence": "ore_algebra.py:OreAlgebra/ideal"
+      },
+      "source": {
+        "model": "project.symbolic.algebra"
+      },
+      "target": {
+        "model": "project.symbolic.ideals"
+      },
+      "id": "ta8cta",
+      "title": "Construct multivariate elements and ideals"
+    },
+    "k44kvm": {
+      "metadata": {
+        "evidence": "ore_algebra.py:_solver"
+      },
+      "source": {
+        "model": "project.symbolic.algebra"
+      },
+      "target": {
+        "model": "project.symbolic.solvers"
+      },
+      "id": "k44kvm",
+      "title": "Select base-ring solver strategy"
+    },
+    "1sw4gfg": {
+      "metadata": {
+        "evidence": "dfinite_function.py:DFiniteFunctionRing/DFiniteFunction"
+      },
+      "source": {
+        "model": "project.symbolic.dfinite"
+      },
+      "target": {
+        "model": "project.symbolic.algebra"
+      },
+      "id": "1sw4gfg",
+      "title": "Store and manipulate annihilators"
+    },
+    "inw9ll": {
+      "metadata": {
+        "evidence": "guessing.py:guess_raw/guess_mult_raw"
+      },
+      "source": {
+        "model": "project.symbolic.guessing"
+      },
+      "target": {
+        "model": "project.symbolic.solvers"
+      },
+      "id": "inw9ll",
+      "title": "Solve candidate coefficient constraints"
+    },
+    "13edc53": {
+      "metadata": {
+        "evidence": "differential_operator_1_1.py:generalized_series_solutions"
+      },
+      "source": {
+        "model": "project.symbolic.differential"
+      },
+      "target": {
+        "model": "project.symbolic.series"
+      },
+      "id": "13edc53",
+      "title": "Construct generalized local solutions"
+    },
+    "1u51irh": {
+      "metadata": {
+        "evidence": "recurrence_operator_1_1.py:generalized_series_solutions"
+      },
+      "source": {
+        "model": "project.symbolic.recurrence"
+      },
+      "target": {
+        "model": "project.symbolic.series"
+      },
+      "id": "1u51irh",
+      "title": "Construct discrete generalized series"
+    },
+    "1qw0kdz": {
+      "metadata": {
+        "evidence": "ore_operator_1_1.py:tools imports"
+      },
+      "source": {
+        "model": "project.symbolic.operators"
+      },
+      "target": {
+        "model": "project.symbolic.support"
+      },
+      "id": "1qw0kdz",
+      "title": "Use coefficient and solution utilities"
+    },
+    "5a602h": {
+      "metadata": {
+        "evidence": "differential_operator_1_1.py:numerical_solution/numerical_transition_matrix"
+      },
+      "source": {
+        "model": "project.symbolic.differential"
+      },
+      "target": {
+        "model": "project.analytic.continuation"
+      },
+      "id": "5a602h",
+      "title": "Evaluate solutions and transition matrices"
+    },
+    "1h6caic": {
+      "metadata": {
+        "evidence": "analytic/function.py; analytic/ui.py"
+      },
+      "source": {
+        "model": "project.analytic.facade"
+      },
+      "target": {
+        "model": "project.analytic.continuation"
+      },
+      "id": "1h6caic",
+      "title": "Evaluate wrapped functions and multi-point requests"
+    },
+    "3n5lup": {
+      "metadata": {
+        "evidence": "analytic_continuation.py:_process_path/step_transition_matrix"
+      },
+      "source": {
+        "model": "project.analytic.continuation"
+      },
+      "target": {
+        "model": "project.analytic.paths"
+      },
+      "id": "3n5lup",
+      "title": "Normalize and subdivide paths"
+    },
+    "1222x51": {
+      "metadata": {
+        "evidence": "analytic_continuation.py:step_transition_matrix_bit_burst"
+      },
+      "source": {
+        "model": "project.analytic.continuation"
+      },
+      "target": {
+        "model": "project.analytic.summation"
+      },
+      "id": "1222x51",
+      "title": "Select binary, direct or DAC computation"
+    },
+    "hqmpvf": {
+      "metadata": {
+        "evidence": "naive_sum.py; binary_splitting.py; dac_sum.py"
+      },
+      "source": {
+        "model": "project.analytic.summation"
+      },
+      "target": {
+        "model": "project.analytic.local"
+      },
+      "id": "hqmpvf",
+      "title": "Prepare recurrence and local basis"
+    },
+    "ezlbrq": {
+      "metadata": {
+        "evidence": "naive_sum.py:series_sum; dac_sum.py:fundamental_matrix_regular"
+      },
+      "source": {
+        "model": "project.analytic.summation"
+      },
+      "target": {
+        "model": "project.analytic.bounds"
+      },
+      "id": "ezlbrq",
+      "title": "Request error bounds and stopping criteria"
+    },
+    "1lym4r9": {
+      "metadata": {
+        "evidence": "naive_sum.py:cy_classes; binary_splitting.py; dac_sum.py:DACUnroller"
+      },
+      "source": {
+        "model": "project.analytic.summation"
+      },
+      "target": {
+        "model": "project.analytic.native"
+      },
+      "id": "1lym4r9",
+      "title": "Use compiled unrollers and matrix kernels"
+    },
+    "9tn2iq": {
+      "metadata": {
+        "evidence": "local_solutions.py:eval_poly_at_int imports"
+      },
+      "source": {
+        "model": "project.analytic.local"
+      },
+      "target": {
+        "model": "project.analytic.native"
+      },
+      "id": "9tn2iq",
+      "title": "Evaluate recurrence polynomials at integers"
+    },
+    "k9n26g": {
+      "metadata": {
+        "evidence": "analytic/*.pyx:cimport declarations"
+      },
+      "source": {
+        "model": "project.analytic.native"
+      },
+      "target": {
+        "model": "sage"
+      },
+      "id": "k9n26g",
+      "title": "Call compiled Arb/FLINT/Sage types"
+    },
+    "1m6c0sf": {
+      "metadata": {
+        "evidence": "ore_algebra.py:imports and OreAlgebra_generic"
+      },
+      "source": {
+        "model": "project.symbolic.algebra"
+      },
+      "target": {
+        "model": "sage"
+      },
+      "id": "1m6c0sf",
+      "title": "Use Sage parent, polynomial and coercion APIs"
+    },
+    "g4jun0": {
+      "metadata": {
+        "evidence": "monodromy.py:_extend_path_mat"
+      },
+      "source": {
+        "model": "project.analytic.monodromy"
+      },
+      "target": {
+        "model": "project.analytic.continuation"
+      },
+      "id": "g4jun0",
+      "title": "Continue around singularity loops"
+    },
+    "x65l47": {
+      "metadata": {
+        "evidence": "factorization.py:right_factor_via_monodromy"
+      },
+      "source": {
+        "model": "project.analytic.factorization"
+      },
+      "target": {
+        "model": "project.analytic.monodromy"
+      },
+      "id": "x65l47",
+      "title": "Build monodromy data for factor search"
+    },
+    "hg8jfy": {
+      "metadata": {
+        "evidence": "differential_operator_1_1.py:factor/right_factor"
+      },
+      "source": {
+        "model": "project.symbolic.differential"
+      },
+      "target": {
+        "model": "project.analytic.factorization"
+      },
+      "id": "hg8jfy",
+      "title": "Delegate factor and irreducibility APIs"
+    },
+    "z0o9ts": {
+      "metadata": {
+        "evidence": "polynomial_approximation.py:doit"
+      },
+      "source": {
+        "model": "project.analytic.approximation"
+      },
+      "target": {
+        "model": "project.analytic.continuation"
+      },
+      "id": "z0o9ts",
+      "title": "Obtain local/continued values for approximation"
+    },
+    "1getao": {
+      "metadata": {
+        "evidence": "singularity_analysis.py:DiffOpBound"
+      },
+      "source": {
+        "model": "project.analytic.approximation"
+      },
+      "target": {
+        "model": "project.analytic.bounds"
+      },
+      "id": "1getao",
+      "title": "Bound local tails and coefficient errors"
+    },
+    "10e7ayp": {
+      "metadata": {
+        "evidence": "borel_laplace.py:IniMap/BorelIniMap"
+      },
+      "source": {
+        "model": "project.analytic.irregular"
+      },
+      "target": {
+        "model": "project.analytic.local"
+      },
+      "id": "10e7ayp",
+      "title": "Transform logarithmic initial-value bases"
+    },
+    "a7lwdd": {
+      "metadata": {
+        "evidence": "stokes.py:formal_monodromy"
+      },
+      "source": {
+        "model": "project.analytic.irregular"
+      },
+      "target": {
+        "model": "project.analytic.monodromy"
+      },
+      "id": "a7lwdd",
+      "title": "Use formal branch data in Stokes computation"
+    },
+    "70g8rh": {
+      "metadata": {
+        "evidence": "setup.py:do_cythonize"
+      },
+      "source": {
+        "model": "project.tooling"
+      },
+      "target": {
+        "model": "project.analytic.native"
+      },
+      "id": "70g8rh",
+      "title": "Cythonize analytic extensions using Sage aliases"
+    },
+    "b61oh5": {
+      "metadata": {
+        "evidence": "src/ore_algebra/examples/*.py"
+      },
+      "source": {
+        "model": "project.examples"
+      },
+      "target": {
+        "model": "project.symbolic.api"
+      },
+      "id": "b61oh5",
+      "title": "Construct example operators and test cases"
+    }
+  },
+  "globals": {
+    "predicates": {},
+    "dynamicPredicates": {},
+    "styles": {}
+  },
+  "views": {
+    "index": {
+      "_type": "element",
+      "tags": null,
+      "links": null,
+      "_stage": "computed",
+      "sourcePath": "model.c4",
+      "description": null,
+      "title": "Symbolic, analytic and development layers",
+      "id": "index",
+      "autoLayout": {
+        "direction": "TB"
+      },
+      "edges": [
+        {
+          "id": "6bbwkv",
+          "parent": null,
+          "source": "project",
+          "target": "sage",
+          "label": "[...]",
+          "relations": [
+            "k9n26g",
+            "1m6c0sf"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "project",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [],
+          "outEdges": [
+            "6bbwkv"
+          ],
+          "title": "ore_algebra",
+          "modelRef": "project",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Sage symbolic operator library and analytic continuation/numerical algorithms."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourceRevision": "a35bc709c76e57fe9ea56f0b6d517908a4bf9fc0"
+          },
+          "kind": "repository"
+        },
+        {
+          "id": "sage",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [
+            "6bbwkv"
+          ],
+          "outEdges": [],
+          "title": "Installed Sage and native arithmetic",
+          "modelRef": "sage",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Parent/element/coercion system, rings, matrices, symbolic objects, FLINT and Arb."
+          },
+          "tags": [
+            "external"
+          ],
+          "kind": "library"
+        }
+      ],
+      "hash": "IpB4SioJTiWFXFN1_qhfY3TQz5uxrsw923iBAsghLXA"
+    },
+    "symbolic": {
+      "_type": "element",
+      "tags": null,
+      "links": null,
+      "viewOf": "project.symbolic",
+      "_stage": "computed",
+      "sourcePath": "model.c4",
+      "description": null,
+      "title": "Operator construction and algebraic computation",
+      "id": "symbolic",
+      "autoLayout": {
+        "direction": "TB"
+      },
+      "edges": [
+        {
+          "id": "nrkaq4",
+          "parent": null,
+          "source": "project.symbolic.api",
+          "target": "project.symbolic.algebra",
+          "label": "Export constructors",
+          "relations": [
+            "kg6vln"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal"
+        },
+        {
+          "id": "ptai7j",
+          "parent": null,
+          "source": "project.symbolic.api",
+          "target": "project.symbolic.dfinite",
+          "label": "Export D-finite constructors",
+          "relations": [
+            "xy5bfi"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal"
+        },
+        {
+          "id": "9obgit",
+          "parent": null,
+          "source": "project.symbolic.api",
+          "target": "project.symbolic.guessing",
+          "label": "Export guess APIs",
+          "relations": [
+            "axlzwz"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal"
+        },
+        {
+          "id": "1d9wjr",
+          "parent": null,
+          "source": "project.symbolic.algebra",
+          "target": "project.symbolic.operators",
+          "label": "Select generic element implementation",
+          "relations": [
+            "1myztmf"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal"
+        },
+        {
+          "id": "2mazo5",
+          "parent": null,
+          "source": "project.symbolic.algebra",
+          "target": "project.symbolic.differential",
+          "label": "Select differential/Euler class",
+          "relations": [
+            "1kuryh2"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal"
+        },
+        {
+          "id": "1iab254",
+          "parent": null,
+          "source": "project.symbolic.algebra",
+          "target": "project.symbolic.recurrence",
+          "label": "Select shift/difference class",
+          "relations": [
+            "un77ai"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal"
+        },
+        {
+          "id": "1a1tj9y",
+          "parent": null,
+          "source": "project.symbolic.algebra",
+          "target": "project.symbolic.qoperators",
+          "label": "Select q-action class",
+          "relations": [
+            "c1xs97"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal"
+        },
+        {
+          "id": "kiw3xe",
+          "parent": null,
+          "source": "project.symbolic.algebra",
+          "target": "project.symbolic.ideals",
+          "label": "Construct multivariate elements and ideals",
+          "relations": [
+            "ta8cta"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal"
+        },
+        {
+          "id": "1ob63cm",
+          "parent": null,
+          "source": "project.symbolic.algebra",
+          "target": "project.symbolic.solvers",
+          "label": "Select base-ring solver strategy",
+          "relations": [
+            "k44kvm"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal"
+        },
+        {
+          "id": "w6e9pl",
+          "parent": null,
+          "source": "project.symbolic.dfinite",
+          "target": "project.symbolic.algebra",
+          "label": "Store and manipulate annihilators",
+          "relations": [
+            "1sw4gfg"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal"
+        },
+        {
+          "id": "n141me",
+          "parent": null,
+          "source": "project.symbolic.operators",
+          "target": "project.symbolic.support",
+          "label": "Use coefficient and solution utilities",
+          "relations": [
+            "1qw0kdz"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal"
+        },
+        {
+          "id": "1k8fr5c",
+          "parent": null,
+          "source": "project.symbolic.differential",
+          "target": "project.symbolic.series",
+          "label": "Construct generalized local solutions",
+          "relations": [
+            "13edc53"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal"
+        },
+        {
+          "id": "1657k3h",
+          "parent": null,
+          "source": "project.symbolic.recurrence",
+          "target": "project.symbolic.series",
+          "label": "Construct discrete generalized series",
+          "relations": [
+            "1u51irh"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal"
+        },
+        {
+          "id": "v20x0f",
+          "parent": null,
+          "source": "project.symbolic.guessing",
+          "target": "project.symbolic.solvers",
+          "label": "Solve candidate coefficient constraints",
+          "relations": [
+            "inw9ll"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "project.symbolic.api",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [],
+          "outEdges": [
+            "nrkaq4",
+            "ptai7j",
+            "9obgit"
+          ],
+          "title": "Public constructors",
+          "modelRef": "project.symbolic.api",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Export parent, guessing and D-finite APIs."
+          },
+          "tags": [
+            "upstream"
+          ],
+          "metadata": {
+            "sourcePaths": "src/ore_algebra/__init__.py"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/ore_algebra/blob/a35bc709c76e57fe9ea56f0b6d517908a4bf9fc0/src/ore_algebra/__init__.py"
+            }
+          ],
+          "kind": "subsystem"
+        },
+        {
+          "id": "project.symbolic.dfinite",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [
+            "ptai7j"
+          ],
+          "outEdges": [
+            "w6e9pl"
+          ],
+          "title": "D-finite rings and values",
+          "modelRef": "project.symbolic.dfinite",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Annihilator/initial-value representations, symbolic conversion and sequence/function arithmetic."
+          },
+          "tags": [
+            "upstream"
+          ],
+          "metadata": {
+            "sourcePaths": [
+              "src/ore_algebra/dfinite_function.py",
+              "src/ore_algebra/dfinite_symbolic.py"
+            ]
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/ore_algebra/blob/a35bc709c76e57fe9ea56f0b6d517908a4bf9fc0/src/ore_algebra/dfinite_function.py"
+            }
+          ],
+          "kind": "subsystem"
+        },
+        {
+          "id": "project.symbolic.guessing",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [
+            "9obgit"
+          ],
+          "outEdges": [
+            "v20x0f"
+          ],
+          "title": "Operator guessing",
+          "modelRef": "project.symbolic.guessing",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Recover candidate operators from term samples through direct/modular/GCRD routes."
+          },
+          "tags": [
+            "upstream"
+          ],
+          "metadata": {
+            "sourcePaths": "src/ore_algebra/guessing.py"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/ore_algebra/blob/a35bc709c76e57fe9ea56f0b6d517908a4bf9fc0/src/ore_algebra/guessing.py"
+            }
+          ],
+          "kind": "subsystem"
+        },
+        {
+          "id": "project.symbolic.algebra",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [
+            "nrkaq4",
+            "w6e9pl"
+          ],
+          "outEdges": [
+            "1d9wjr",
+            "2mazo5",
+            "1iab254",
+            "1a1tj9y",
+            "kiw3xe",
+            "1ob63cm"
+          ],
+          "title": "Parent and action dispatch",
+          "modelRef": "project.symbolic.algebra",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Sigma/delta actions, element-class selection, coercion and solver/product-rule tables."
+          },
+          "tags": [
+            "upstream"
+          ],
+          "metadata": {
+            "sourcePaths": "src/ore_algebra/ore_algebra.py"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/ore_algebra/blob/a35bc709c76e57fe9ea56f0b6d517908a4bf9fc0/src/ore_algebra/ore_algebra.py"
+            }
+          ],
+          "kind": "subsystem"
+        },
+        {
+          "id": "project.symbolic.operators",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [
+            "1d9wjr"
+          ],
+          "outEdges": [
+            "n141me"
+          ],
+          "title": "Generic operator algorithms",
+          "modelRef": "project.symbolic.operators",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Arithmetic, division, GCRD/LCLM, closure operations and shared local solution methods."
+          },
+          "tags": [
+            "upstream"
+          ],
+          "metadata": {
+            "sourcePaths": [
+              "src/ore_algebra/ore_operator.py",
+              "src/ore_algebra/ore_operator_1_1.py"
+            ]
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/ore_algebra/blob/a35bc709c76e57fe9ea56f0b6d517908a4bf9fc0/src/ore_algebra/ore_operator.py"
+            }
+          ],
+          "kind": "subsystem"
+        },
+        {
+          "id": "project.symbolic.differential",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [
+            "2mazo5"
+          ],
+          "outEdges": [
+            "1k8fr5c"
+          ],
+          "title": "Differential and Euler operators",
+          "modelRef": "project.symbolic.differential",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Differential specialization, series, numerical and factorization entrypoints."
+          },
+          "tags": [
+            "upstream"
+          ],
+          "metadata": {
+            "sourcePaths": "src/ore_algebra/differential_operator_1_1.py"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/ore_algebra/blob/a35bc709c76e57fe9ea56f0b6d517908a4bf9fc0/src/ore_algebra/differential_operator_1_1.py"
+            }
+          ],
+          "kind": "subsystem"
+        },
+        {
+          "id": "project.symbolic.recurrence",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [
+            "1iab254"
+          ],
+          "outEdges": [
+            "1657k3h"
+          ],
+          "title": "Shift and difference operators",
+          "modelRef": "project.symbolic.recurrence",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Recurrence conversion, sequence matrices, interlacing and discrete series."
+          },
+          "tags": [
+            "upstream"
+          ],
+          "metadata": {
+            "sourcePaths": "src/ore_algebra/recurrence_operator_1_1.py"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/ore_algebra/blob/a35bc709c76e57fe9ea56f0b6d517908a4bf9fc0/src/ore_algebra/recurrence_operator_1_1.py"
+            }
+          ],
+          "kind": "subsystem"
+        },
+        {
+          "id": "project.symbolic.qoperators",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [
+            "1a1tj9y"
+          ],
+          "outEdges": [],
+          "title": "q-operator specializations",
+          "modelRef": "project.symbolic.qoperators",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "q-shift/Jackson derivative conversion, closure and series operations."
+          },
+          "tags": [
+            "upstream"
+          ],
+          "metadata": {
+            "sourcePaths": "src/ore_algebra/q_operator_1_1.py"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/ore_algebra/blob/a35bc709c76e57fe9ea56f0b6d517908a4bf9fc0/src/ore_algebra/q_operator_1_1.py"
+            }
+          ],
+          "kind": "subsystem"
+        },
+        {
+          "id": "project.symbolic.ideals",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [
+            "kiw3xe"
+          ],
+          "outEdges": [],
+          "title": "Multivariate ideals and systems",
+          "modelRef": "project.symbolic.ideals",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Multivariate reduction, Groebner/FGLM, elimination, telescoping and uncoupling."
+          },
+          "tags": [
+            "upstream"
+          ],
+          "metadata": {
+            "sourcePaths": [
+              "src/ore_algebra/ore_operator_mult.py",
+              "src/ore_algebra/ideal.py"
+            ]
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/ore_algebra/blob/a35bc709c76e57fe9ea56f0b6d517908a4bf9fc0/src/ore_algebra/ideal.py"
+            }
+          ],
+          "kind": "subsystem"
+        },
+        {
+          "id": "project.symbolic.solvers",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [
+            "1ob63cm",
+            "v20x0f"
+          ],
+          "outEdges": [],
+          "title": "Nullspace solver strategies",
+          "modelRef": "project.symbolic.solvers",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Native, elimination, modular, interpolation and black-box linear-system strategies."
+          },
+          "tags": [
+            "upstream"
+          ],
+          "metadata": {
+            "sourcePaths": "src/ore_algebra/nullspace.py"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/ore_algebra/blob/a35bc709c76e57fe9ea56f0b6d517908a4bf9fc0/src/ore_algebra/nullspace.py"
+            }
+          ],
+          "kind": "subsystem"
+        },
+        {
+          "id": "project.symbolic.support",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [
+            "n141me"
+          ],
+          "outEdges": [],
+          "title": "Symbolic support and shift kernels",
+          "modelRef": "project.symbolic.support",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Denominator, root-distance, recurrence/series and Taylor-shift helpers."
+          },
+          "tags": [
+            "upstream"
+          ],
+          "metadata": {
+            "sourcePaths": [
+              "src/ore_algebra/tools.py",
+              "src/ore_algebra/shift.spyx"
+            ]
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/ore_algebra/blob/a35bc709c76e57fe9ea56f0b6d517908a4bf9fc0/src/ore_algebra/tools.py"
+            }
+          ],
+          "kind": "subsystem"
+        },
+        {
+          "id": "project.symbolic.series",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [
+            "1k8fr5c",
+            "1657k3h"
+          ],
+          "outEdges": [],
+          "title": "Generalized series objects",
+          "modelRef": "project.symbolic.series",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Continuous/discrete series parts, tails, shifts, derivatives and ramification."
+          },
+          "tags": [
+            "upstream"
+          ],
+          "metadata": {
+            "sourcePaths": "src/ore_algebra/generalized_series.py"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/ore_algebra/blob/a35bc709c76e57fe9ea56f0b6d517908a4bf9fc0/src/ore_algebra/generalized_series.py"
+            }
+          ],
+          "kind": "subsystem"
+        }
+      ],
+      "hash": "_1YyXui0DCZRk72BsqYezF0knZjubyVJrU6t-K8DCFo"
+    },
+    "analytic": {
+      "_type": "element",
+      "tags": null,
+      "links": null,
+      "viewOf": "project.analytic",
+      "_stage": "computed",
+      "sourcePath": "model.c4",
+      "description": null,
+      "title": "Continuation and higher analytic algorithms",
+      "id": "analytic",
+      "autoLayout": {
+        "direction": "TB"
+      },
+      "edges": [
+        {
+          "id": "1asofr",
+          "parent": null,
+          "source": "project.analytic.facade",
+          "target": "project.analytic.continuation",
+          "label": "Evaluate wrapped functions and multi-point requests",
+          "relations": [
+            "1h6caic"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal"
+        },
+        {
+          "id": "wf8xf1",
+          "parent": null,
+          "source": "project.analytic.continuation",
+          "target": "project.analytic.paths",
+          "label": "Normalize and subdivide paths",
+          "relations": [
+            "3n5lup"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal"
+        },
+        {
+          "id": "69jsmg",
+          "parent": null,
+          "source": "project.analytic.continuation",
+          "target": "project.analytic.summation",
+          "label": "Select binary, direct or DAC computation",
+          "relations": [
+            "1222x51"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal"
+        },
+        {
+          "id": "h7xul",
+          "parent": null,
+          "source": "project.analytic.monodromy",
+          "target": "project.analytic.continuation",
+          "label": "Continue around singularity loops",
+          "relations": [
+            "g4jun0"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal"
+        },
+        {
+          "id": "1ogylf2",
+          "parent": null,
+          "source": "project.analytic.approximation",
+          "target": "project.analytic.continuation",
+          "label": "Obtain local/continued values for approximation",
+          "relations": [
+            "z0o9ts"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal"
+        },
+        {
+          "id": "1lgrwiu",
+          "parent": null,
+          "source": "project.analytic.local",
+          "target": "project.analytic.native",
+          "label": "Evaluate recurrence polynomials at integers",
+          "relations": [
+            "9tn2iq"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal"
+        },
+        {
+          "id": "ar7voc",
+          "parent": null,
+          "source": "project.analytic.summation",
+          "target": "project.analytic.local",
+          "label": "Prepare recurrence and local basis",
+          "relations": [
+            "hqmpvf"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal"
+        },
+        {
+          "id": "rszcjq",
+          "parent": null,
+          "source": "project.analytic.irregular",
+          "target": "project.analytic.local",
+          "label": "Transform logarithmic initial-value bases",
+          "relations": [
+            "10e7ayp"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal"
+        },
+        {
+          "id": "1q84pdc",
+          "parent": null,
+          "source": "project.analytic.summation",
+          "target": "project.analytic.bounds",
+          "label": "Request error bounds and stopping criteria",
+          "relations": [
+            "ezlbrq"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal"
+        },
+        {
+          "id": "1xps7rk",
+          "parent": null,
+          "source": "project.analytic.summation",
+          "target": "project.analytic.native",
+          "label": "Use compiled unrollers and matrix kernels",
+          "relations": [
+            "1lym4r9"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal"
+        },
+        {
+          "id": "2kgmxi",
+          "parent": null,
+          "source": "project.analytic.approximation",
+          "target": "project.analytic.bounds",
+          "label": "Bound local tails and coefficient errors",
+          "relations": [
+            "1getao"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal"
+        },
+        {
+          "id": "v00gxz",
+          "parent": null,
+          "source": "project.analytic.factorization",
+          "target": "project.analytic.monodromy",
+          "label": "Build monodromy data for factor search",
+          "relations": [
+            "x65l47"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal"
+        },
+        {
+          "id": "abptet",
+          "parent": null,
+          "source": "project.analytic.irregular",
+          "target": "project.analytic.monodromy",
+          "label": "Use formal branch data in Stokes computation",
+          "relations": [
+            "a7lwdd"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal"
+        },
+        {
+          "id": "9robez",
+          "parent": null,
+          "source": "project.analytic.native",
+          "target": "sage",
+          "label": "Call compiled Arb/FLINT/Sage types",
+          "relations": [
+            "k9n26g"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "project.analytic.facade",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [],
+          "outEdges": [
+            "1asofr"
+          ],
+          "title": "Analytic operator and function facade",
+          "modelRef": "project.analytic.facade",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Wrap operators and expose numerical callables and evaluation UI."
+          },
+          "tags": [
+            "upstream"
+          ],
+          "metadata": {
+            "sourcePaths": [
+              "src/ore_algebra/analytic/__init__.py",
+              "src/ore_algebra/analytic/differential_operator.py",
+              "src/ore_algebra/analytic/function.py",
+              "src/ore_algebra/analytic/ui.py"
+            ]
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/ore_algebra/blob/a35bc709c76e57fe9ea56f0b6d517908a4bf9fc0/src/ore_algebra/analytic/function.py"
+            }
+          ],
+          "kind": "subsystem"
+        },
+        {
+          "id": "project.analytic.approximation",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [],
+          "outEdges": [
+            "1ogylf2",
+            "2kgmxi"
+          ],
+          "title": "Approximation and coefficient asymptotics",
+          "modelRef": "project.analytic.approximation",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Polynomial economization, singularity analysis and coefficient bounds."
+          },
+          "tags": [
+            "upstream"
+          ],
+          "metadata": {
+            "sourcePaths": [
+              "src/ore_algebra/analytic/polynomial_approximation.py",
+              "src/ore_algebra/analytic/singularity_analysis.py"
+            ]
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/ore_algebra/blob/a35bc709c76e57fe9ea56f0b6d517908a4bf9fc0/src/ore_algebra/analytic/singularity_analysis.py"
+            }
+          ],
+          "kind": "subsystem"
+        },
+        {
+          "id": "project.analytic.irregular",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [],
+          "outEdges": [
+            "rszcjq",
+            "abptet"
+          ],
+          "title": "Borel-Laplace and Stokes",
+          "modelRef": "project.analytic.irregular",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Irregular transforms, initial maps, singular directions and Stokes matrices."
+          },
+          "tags": [
+            "upstream"
+          ],
+          "metadata": {
+            "sourcePaths": [
+              "src/ore_algebra/analytic/borel_laplace.py",
+              "src/ore_algebra/analytic/stokes.py"
+            ]
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/ore_algebra/blob/a35bc709c76e57fe9ea56f0b6d517908a4bf9fc0/src/ore_algebra/analytic/borel_laplace.py"
+            }
+          ],
+          "kind": "subsystem"
+        },
+        {
+          "id": "project.analytic.factorization",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [],
+          "outEdges": [
+            "v00gxz"
+          ],
+          "title": "Symbolic-numeric factorization",
+          "modelRef": "project.analytic.factorization",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Monodromy-based factors with invariant subspaces and optimistic ball linear algebra."
+          },
+          "tags": [
+            "upstream"
+          ],
+          "metadata": {
+            "sourcePaths": [
+              "src/ore_algebra/analytic/factorization.py",
+              "src/ore_algebra/analytic/linear_algebra.py",
+              "src/ore_algebra/analytic/complex_optimistic_field.py"
+            ]
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/ore_algebra/blob/a35bc709c76e57fe9ea56f0b6d517908a4bf9fc0/src/ore_algebra/analytic/factorization.py"
+            }
+          ],
+          "kind": "subsystem"
+        },
+        {
+          "id": "project.analytic.monodromy",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [
+            "v00gxz",
+            "abptet"
+          ],
+          "outEdges": [
+            "h7xul"
+          ],
+          "title": "Monodromy matrices",
+          "modelRef": "project.analytic.monodromy",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Formal monodromy and continuation along singularity loops."
+          },
+          "tags": [
+            "upstream"
+          ],
+          "metadata": {
+            "sourcePaths": "src/ore_algebra/analytic/monodromy.py"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/ore_algebra/blob/a35bc709c76e57fe9ea56f0b6d517908a4bf9fc0/src/ore_algebra/analytic/monodromy.py"
+            }
+          ],
+          "kind": "subsystem"
+        },
+        {
+          "id": "project.analytic.continuation",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [
+            "1asofr",
+            "h7xul",
+            "1ogylf2"
+          ],
+          "outEdges": [
+            "wf8xf1",
+            "69jsmg"
+          ],
+          "title": "Continuation dispatcher",
+          "modelRef": "project.analytic.continuation",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Normalize data, select algorithms, subdivide steps and compose transition matrices."
+          },
+          "tags": [
+            "upstream"
+          ],
+          "metadata": {
+            "sourcePaths": "src/ore_algebra/analytic/analytic_continuation.py"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/ore_algebra/blob/a35bc709c76e57fe9ea56f0b6d517908a4bf9fc0/src/ore_algebra/analytic/analytic_continuation.py"
+            }
+          ],
+          "kind": "subsystem"
+        },
+        {
+          "id": "project.analytic.paths",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [
+            "wf8xf1"
+          ],
+          "outEdges": [],
+          "title": "Path and singularity geometry",
+          "modelRef": "project.analytic.paths",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Points/steps, root representations, branch geometry and path deformation."
+          },
+          "tags": [
+            "upstream"
+          ],
+          "metadata": {
+            "sourcePaths": [
+              "src/ore_algebra/analytic/path.py",
+              "src/ore_algebra/analytic/deform.py",
+              "src/ore_algebra/analytic/geometry.py",
+              "src/ore_algebra/analytic/polynomial_root.py"
+            ]
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/ore_algebra/blob/a35bc709c76e57fe9ea56f0b6d517908a4bf9fc0/src/ore_algebra/analytic/path.py"
+            }
+          ],
+          "kind": "subsystem"
+        },
+        {
+          "id": "project.analytic.summation",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [
+            "69jsmg"
+          ],
+          "outEdges": [
+            "ar7voc",
+            "1q84pdc",
+            "1xps7rk"
+          ],
+          "title": "Series summation strategies",
+          "modelRef": "project.analytic.summation",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Direct, binary-splitting and divide-and-conquer local evaluation."
+          },
+          "tags": [
+            "upstream"
+          ],
+          "metadata": {
+            "sourcePaths": [
+              "src/ore_algebra/analytic/naive_sum.py",
+              "src/ore_algebra/analytic/binary_splitting.py",
+              "src/ore_algebra/analytic/dac_sum.py",
+              "src/ore_algebra/analytic/rectangular_splitting.py"
+            ]
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/ore_algebra/blob/a35bc709c76e57fe9ea56f0b6d517908a4bf9fc0/src/ore_algebra/analytic/naive_sum.py"
+            }
+          ],
+          "kind": "subsystem"
+        },
+        {
+          "id": "project.analytic.local",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [
+            "ar7voc",
+            "rszcjq"
+          ],
+          "outEdges": [
+            "1lgrwiu"
+          ],
+          "title": "Local solution expansions",
+          "modelRef": "project.analytic.local",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Recurrences, logarithmic initial values, local bases and critical exponents."
+          },
+          "tags": [
+            "upstream"
+          ],
+          "metadata": {
+            "sourcePaths": [
+              "src/ore_algebra/analytic/local_solutions.py",
+              "src/ore_algebra/analytic/shiftless.py"
+            ]
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/ore_algebra/blob/a35bc709c76e57fe9ea56f0b6d517908a4bf9fc0/src/ore_algebra/analytic/local_solutions.py"
+            }
+          ],
+          "kind": "subsystem"
+        },
+        {
+          "id": "project.analytic.bounds",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [
+            "1q84pdc",
+            "2kgmxi"
+          ],
+          "outEdges": [],
+          "title": "Bounds, accuracy and context",
+          "modelRef": "project.analytic.bounds",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Majorants, stopping rules, precision policies, safe comparisons and ball/field utilities."
+          },
+          "tags": [
+            "upstream"
+          ],
+          "metadata": {
+            "sourcePaths": [
+              "src/ore_algebra/analytic/bounds.py",
+              "src/ore_algebra/analytic/accuracy.py",
+              "src/ore_algebra/analytic/context.py",
+              "src/ore_algebra/analytic/safe_cmp.py",
+              "src/ore_algebra/analytic/utilities.py"
+            ]
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/ore_algebra/blob/a35bc709c76e57fe9ea56f0b6d517908a4bf9fc0/src/ore_algebra/analytic/bounds.py"
+            }
+          ],
+          "kind": "subsystem"
+        },
+        {
+          "id": "project.analytic.native",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [
+            "1lgrwiu",
+            "1xps7rk"
+          ],
+          "outEdges": [
+            "9robez"
+          ],
+          "title": "Cython numerical kernels",
+          "modelRef": "project.analytic.native",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Arb/FLINT summation matrices, recurrence unrollers and integer-point polynomial evaluation."
+          },
+          "tags": [
+            "upstream"
+          ],
+          "metadata": {
+            "sourcePaths": [
+              "src/ore_algebra/analytic/*.pyx",
+              "src/ore_algebra/analytic/*.h"
+            ]
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/ore_algebra/blob/a35bc709c76e57fe9ea56f0b6d517908a4bf9fc0/src/ore_algebra/analytic/dac_sum_c.pyx"
+            }
+          ],
+          "kind": "subsystem"
+        },
+        {
+          "id": "sage",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [
+            "9robez"
+          ],
+          "outEdges": [],
+          "title": "Installed Sage and native arithmetic",
+          "modelRef": "sage",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Parent/element/coercion system, rings, matrices, symbolic objects, FLINT and Arb."
+          },
+          "tags": [
+            "external"
+          ],
+          "kind": "library"
+        }
+      ],
+      "hash": "UiovBlH_9fTVf0g0KiG2q2Jy6Sm6pIuajFpPeIi1AQI"
+    },
+    "numerical": {
+      "_type": "element",
+      "tags": null,
+      "links": null,
+      "_stage": "computed",
+      "sourcePath": "model.c4",
+      "description": null,
+      "title": "Numerical call and native-kernel boundary",
+      "id": "numerical",
+      "autoLayout": {
+        "direction": "TB"
+      },
+      "edges": [
+        {
+          "id": "zaxafv",
+          "parent": "project",
+          "source": "project.symbolic.differential",
+          "target": "project.analytic.continuation",
+          "label": "Evaluate solutions and transition matrices",
+          "relations": [
+            "5a602h"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal"
+        },
+        {
+          "id": "wf8xf1",
+          "parent": "project.analytic",
+          "source": "project.analytic.continuation",
+          "target": "project.analytic.paths",
+          "label": "Normalize and subdivide paths",
+          "relations": [
+            "3n5lup"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal"
+        },
+        {
+          "id": "69jsmg",
+          "parent": "project.analytic",
+          "source": "project.analytic.continuation",
+          "target": "project.analytic.summation",
+          "label": "Select binary, direct or DAC computation",
+          "relations": [
+            "1222x51"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal"
+        },
+        {
+          "id": "ar7voc",
+          "parent": "project.analytic",
+          "source": "project.analytic.summation",
+          "target": "project.analytic.local",
+          "label": "Prepare recurrence and local basis",
+          "relations": [
+            "hqmpvf"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal"
+        },
+        {
+          "id": "1q84pdc",
+          "parent": "project.analytic",
+          "source": "project.analytic.summation",
+          "target": "project.analytic.bounds",
+          "label": "Request error bounds and stopping criteria",
+          "relations": [
+            "ezlbrq"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal"
+        },
+        {
+          "id": "1xps7rk",
+          "parent": "project.analytic",
+          "source": "project.analytic.summation",
+          "target": "project.analytic.native",
+          "label": "Use compiled unrollers and matrix kernels",
+          "relations": [
+            "1lym4r9"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal"
+        },
+        {
+          "id": "1lgrwiu",
+          "parent": "project.analytic",
+          "source": "project.analytic.local",
+          "target": "project.analytic.native",
+          "label": "Evaluate recurrence polynomials at integers",
+          "relations": [
+            "9tn2iq"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal"
+        },
+        {
+          "id": "9robez",
+          "parent": null,
+          "source": "project.analytic.native",
+          "target": "sage",
+          "label": "Call compiled Arb/FLINT/Sage types",
+          "relations": [
+            "k9n26g"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "project",
+          "parent": null,
+          "level": 0,
+          "children": [
+            "project.symbolic",
+            "project.analytic"
+          ],
+          "inEdges": [],
+          "outEdges": [
+            "9robez"
+          ],
+          "title": "ore_algebra",
+          "modelRef": "project",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Sage symbolic operator library and analytic continuation/numerical algorithms."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourceRevision": "a35bc709c76e57fe9ea56f0b6d517908a4bf9fc0"
+          },
+          "kind": "repository",
+          "depth": 2
+        },
+        {
+          "id": "project.symbolic",
+          "parent": "project",
+          "level": 1,
+          "children": [
+            "project.symbolic.differential"
+          ],
+          "inEdges": [],
+          "outEdges": [
+            "zaxafv"
+          ],
+          "title": "Symbolic operators and D-finite objects",
+          "modelRef": "project.symbolic",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Construct and manipulate Ore parents, operators, ideals, sequences and functions."
+          },
+          "tags": [
+            "upstream"
+          ],
+          "kind": "library",
+          "depth": 1,
+          "navigateTo": "symbolic"
+        },
+        {
+          "id": "project.symbolic.differential",
+          "parent": "project.symbolic",
+          "level": 2,
+          "children": [],
+          "inEdges": [],
+          "outEdges": [
+            "zaxafv"
+          ],
+          "title": "Differential and Euler operators",
+          "modelRef": "project.symbolic.differential",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Differential specialization, series, numerical and factorization entrypoints."
+          },
+          "tags": [
+            "upstream"
+          ],
+          "metadata": {
+            "sourcePaths": "src/ore_algebra/differential_operator_1_1.py"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/ore_algebra/blob/a35bc709c76e57fe9ea56f0b6d517908a4bf9fc0/src/ore_algebra/differential_operator_1_1.py"
+            }
+          ],
+          "kind": "subsystem"
+        },
+        {
+          "id": "project.analytic",
+          "parent": "project",
+          "level": 1,
+          "children": [
+            "project.analytic.continuation",
+            "project.analytic.paths",
+            "project.analytic.summation",
+            "project.analytic.local",
+            "project.analytic.bounds",
+            "project.analytic.native"
+          ],
+          "inEdges": [
+            "zaxafv"
+          ],
+          "outEdges": [
+            "9robez"
+          ],
+          "title": "Analytic computation",
+          "modelRef": "project.analytic",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Path-based evaluation, local solutions, bounds and higher analytic algorithms."
+          },
+          "tags": [
+            "upstream"
+          ],
+          "kind": "library",
+          "depth": 1,
+          "navigateTo": "analytic"
+        },
+        {
+          "id": "project.analytic.continuation",
+          "parent": "project.analytic",
+          "level": 2,
+          "children": [],
+          "inEdges": [
+            "zaxafv"
+          ],
+          "outEdges": [
+            "wf8xf1",
+            "69jsmg"
+          ],
+          "title": "Continuation dispatcher",
+          "modelRef": "project.analytic.continuation",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Normalize data, select algorithms, subdivide steps and compose transition matrices."
+          },
+          "tags": [
+            "upstream"
+          ],
+          "metadata": {
+            "sourcePaths": "src/ore_algebra/analytic/analytic_continuation.py"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/ore_algebra/blob/a35bc709c76e57fe9ea56f0b6d517908a4bf9fc0/src/ore_algebra/analytic/analytic_continuation.py"
+            }
+          ],
+          "kind": "subsystem"
+        },
+        {
+          "id": "project.analytic.paths",
+          "parent": "project.analytic",
+          "level": 2,
+          "children": [],
+          "inEdges": [
+            "wf8xf1"
+          ],
+          "outEdges": [],
+          "title": "Path and singularity geometry",
+          "modelRef": "project.analytic.paths",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Points/steps, root representations, branch geometry and path deformation."
+          },
+          "tags": [
+            "upstream"
+          ],
+          "metadata": {
+            "sourcePaths": [
+              "src/ore_algebra/analytic/path.py",
+              "src/ore_algebra/analytic/deform.py",
+              "src/ore_algebra/analytic/geometry.py",
+              "src/ore_algebra/analytic/polynomial_root.py"
+            ]
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/ore_algebra/blob/a35bc709c76e57fe9ea56f0b6d517908a4bf9fc0/src/ore_algebra/analytic/path.py"
+            }
+          ],
+          "kind": "subsystem"
+        },
+        {
+          "id": "project.analytic.summation",
+          "parent": "project.analytic",
+          "level": 2,
+          "children": [],
+          "inEdges": [
+            "69jsmg"
+          ],
+          "outEdges": [
+            "ar7voc",
+            "1q84pdc",
+            "1xps7rk"
+          ],
+          "title": "Series summation strategies",
+          "modelRef": "project.analytic.summation",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Direct, binary-splitting and divide-and-conquer local evaluation."
+          },
+          "tags": [
+            "upstream"
+          ],
+          "metadata": {
+            "sourcePaths": [
+              "src/ore_algebra/analytic/naive_sum.py",
+              "src/ore_algebra/analytic/binary_splitting.py",
+              "src/ore_algebra/analytic/dac_sum.py",
+              "src/ore_algebra/analytic/rectangular_splitting.py"
+            ]
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/ore_algebra/blob/a35bc709c76e57fe9ea56f0b6d517908a4bf9fc0/src/ore_algebra/analytic/naive_sum.py"
+            }
+          ],
+          "kind": "subsystem"
+        },
+        {
+          "id": "project.analytic.local",
+          "parent": "project.analytic",
+          "level": 2,
+          "children": [],
+          "inEdges": [
+            "ar7voc"
+          ],
+          "outEdges": [
+            "1lgrwiu"
+          ],
+          "title": "Local solution expansions",
+          "modelRef": "project.analytic.local",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Recurrences, logarithmic initial values, local bases and critical exponents."
+          },
+          "tags": [
+            "upstream"
+          ],
+          "metadata": {
+            "sourcePaths": [
+              "src/ore_algebra/analytic/local_solutions.py",
+              "src/ore_algebra/analytic/shiftless.py"
+            ]
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/ore_algebra/blob/a35bc709c76e57fe9ea56f0b6d517908a4bf9fc0/src/ore_algebra/analytic/local_solutions.py"
+            }
+          ],
+          "kind": "subsystem"
+        },
+        {
+          "id": "project.analytic.bounds",
+          "parent": "project.analytic",
+          "level": 2,
+          "children": [],
+          "inEdges": [
+            "1q84pdc"
+          ],
+          "outEdges": [],
+          "title": "Bounds, accuracy and context",
+          "modelRef": "project.analytic.bounds",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Majorants, stopping rules, precision policies, safe comparisons and ball/field utilities."
+          },
+          "tags": [
+            "upstream"
+          ],
+          "metadata": {
+            "sourcePaths": [
+              "src/ore_algebra/analytic/bounds.py",
+              "src/ore_algebra/analytic/accuracy.py",
+              "src/ore_algebra/analytic/context.py",
+              "src/ore_algebra/analytic/safe_cmp.py",
+              "src/ore_algebra/analytic/utilities.py"
+            ]
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/ore_algebra/blob/a35bc709c76e57fe9ea56f0b6d517908a4bf9fc0/src/ore_algebra/analytic/bounds.py"
+            }
+          ],
+          "kind": "subsystem"
+        },
+        {
+          "id": "project.analytic.native",
+          "parent": "project.analytic",
+          "level": 2,
+          "children": [],
+          "inEdges": [
+            "1xps7rk",
+            "1lgrwiu"
+          ],
+          "outEdges": [
+            "9robez"
+          ],
+          "title": "Cython numerical kernels",
+          "modelRef": "project.analytic.native",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Arb/FLINT summation matrices, recurrence unrollers and integer-point polynomial evaluation."
+          },
+          "tags": [
+            "upstream"
+          ],
+          "metadata": {
+            "sourcePaths": [
+              "src/ore_algebra/analytic/*.pyx",
+              "src/ore_algebra/analytic/*.h"
+            ]
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/ore_algebra/blob/a35bc709c76e57fe9ea56f0b6d517908a4bf9fc0/src/ore_algebra/analytic/dac_sum_c.pyx"
+            }
+          ],
+          "kind": "subsystem"
+        },
+        {
+          "id": "sage",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [
+            "9robez"
+          ],
+          "outEdges": [],
+          "title": "Installed Sage and native arithmetic",
+          "modelRef": "sage",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Parent/element/coercion system, rings, matrices, symbolic objects, FLINT and Arb."
+          },
+          "tags": [
+            "external"
+          ],
+          "kind": "library"
+        }
+      ],
+      "hash": "bdxqF-2VbHy6xEpWW2rw7W0HFy-2vcESII_EEWZ8ZOU"
+    }
+  },
+  "deployments": {
+    "elements": {},
+    "relations": {}
+  },
+  "imports": {},
+  "manualLayouts": {}
+}
